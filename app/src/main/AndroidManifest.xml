@@ -1,0 +1,56 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Android 13+ -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+
+    <!-- Android 12 ke bawah -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+
+    <uses-permission android:name="android.permission.VIBRATE"/>
+
+
+    <application
+        android:allowBackup="true"
+        android:theme="@style/Theme.TripTravelApp"
+        android:supportsRtl="true">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyBzlyJzNpHOJc7ZCE0xST_k_mFu9FwjW-4" />
+
+        <activity
+            android:name=".ui.splash.SplashActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- ONBOARDING -->
+        <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="false" />
+
+        <activity android:name=".ui.home.HomeActivity"
+            android:exported="false" />
+
+        <activity android:name=".ui.trip.MyTripActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".ui.destination.DestinationActivity"
+            android:exported="false"/>
+
+
+        <!-- Detail -->
+        <activity
+            android:name=".ui.destination.DetailDestinationActivity"
+            android:exported="false"/>
+
+
+
+    </application>
+
+</manifest>

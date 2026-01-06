@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1052247516120",
+    "project_id": "caress-ec6f9",
+    "storage_bucket": "caress-ec6f9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1052247516120:android:f66d57df01d51c5e0f48ad",
+        "android_client_info": {
+          "package_name": "com.caress.triptravelapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQ6WPmIia5Te66gi7YiWxyeKFSmawjAnE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

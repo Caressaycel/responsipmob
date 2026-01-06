@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App -->
+    <string name="app_name">TripTravelApp</string>
+
+    <!-- Home -->
+    <string name="home_title">Trip Travel</string>
+    <string name="home_subtitle">Find your best destination</string>
+    <string name="search_hint">Search destination</string>
+    <string name="popular_destination">Popular Destination</string>
+    <string name="explore_now">Explore Now</string>
+
+    <!-- Destination -->
+    <string name="destination_location">Destination Location</string>
+
+    <!-- Price -->
+    <string name="price_format">Rp %1$d</string>
+
+</resources>
