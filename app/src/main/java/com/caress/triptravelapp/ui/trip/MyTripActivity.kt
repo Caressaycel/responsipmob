@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.caress.triptravelapp.data.TripItem
 import com.caress.triptravelapp.databinding.ActivityMyTripBinding
 import com.caress.triptravelapp.databinding.DialogAddTripBinding
+import com.caress.triptravelapp.utils.FirebaseTripManager
 
 class MyTripActivity : AppCompatActivity() {
 
