@@ -3,10 +3,12 @@ package com.caress.triptravelapp.ui.home
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.caress.triptravelapp.R
 import com.caress.triptravelapp.databinding.ActivityHomeBinding
-import com.caress.triptravelapp.ui.destination.DestinationActivity
+import com.caress.triptravelapp.ui.memories.MemoriesActivity
+import com.caress.triptravelapp.ui.profile.ProfileActivity
 import com.caress.triptravelapp.ui.trip.MyTripActivity
+import com.caress.triptravelapp.R
+import com.caress.triptravelapp.ui.destination.DestinationActivity
 
 class HomeActivity : AppCompatActivity() {
 
@@ -14,26 +16,49 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Start Journey
-        binding.btnStartJourney.setOnClickListener {
-            startActivity(Intent(this, DestinationActivity::class.java))
+        // ================= PROFILE =================
+        binding.imgProfile.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
 
-        // Bottom Navigation
+        // ================= MY TRIP CARD =================
+        binding.cardMyTrip.setOnClickListener {
+            startActivity(Intent(this, MyTripActivity::class.java))
+        }
+
+        // ================= BOTTOM NAV =================
+        binding.bottomNav.selectedItemId = R.id.nav_home
+
         binding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
+
                 R.id.nav_home -> true
 
-                R.id.nav_explore -> {
+                R.id.nav_destination -> {
                     startActivity(Intent(this, DestinationActivity::class.java))
+                    finish()
                     true
                 }
 
-                R.id.nav_trip -> {
+                R.id.nav_mytrip -> {
                     startActivity(Intent(this, MyTripActivity::class.java))
+                    finish()
+                    true
+                }
+
+                R.id.nav_memories -> {
+                    startActivity(Intent(this, MemoriesActivity::class.java))
+                    finish()
+                    true
+                }
+
+                R.id.nav_profile -> {
+                    startActivity(Intent(this, ProfileActivity::class.java))
+                    finish()
                     true
                 }
 
@@ -41,7 +66,13 @@ class HomeActivity : AppCompatActivity() {
             }
         }
 
-        // Default active = Home
-        binding.bottomNav.selectedItemId = R.id.nav_home
+        // ================= EXPLORE =================
+        binding.cardExplore.setOnClickListener {
+            startActivity(
+                Intent(this, DestinationActivity::class.java)
+            )
+        }
+
     }
+
 }

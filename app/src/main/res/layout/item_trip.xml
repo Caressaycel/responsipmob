@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootItem"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:background="@drawable/bg_card"
+    android:foreground="?attr/selectableItemBackground"
     android:padding="12dp"
-    android:layout_marginBottom="12dp">
+    android:layout_marginBottom="12dp"
+    android:gravity="center_vertical">
 
     <!-- CHECKBOX -->
     <CheckBox
@@ -19,16 +22,19 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:paddingStart="8dp">
+        android:paddingStart="10dp">
 
+        <!-- TITLE -->
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Eiffel Tower"
             android:textSize="16sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold"
+            android:textColor="#2C3E66"/>
 
+        <!-- LOCATION -->
         <TextView
             android:id="@+id/tvLocation"
             android:layout_width="wrap_content"
@@ -38,29 +44,52 @@
             android:textColor="#4A90E2"
             android:drawableStart="@drawable/ic_location"
             android:drawablePadding="6dp"
+            android:paddingTop="2dp"
             android:clickable="true"
-            android:focusable="true" />
+            android:focusable="true"/>
 
-
-        <TextView
-            android:id="@+id/tvTime"
+        <!-- TIME -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="09:00 - 11:00"
-            android:textSize="13sp"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingTop="4dp">
 
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_time"
+                android:contentDescription="Time"/>
+
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="09:00 - 11:00"
+                android:textSize="13sp"
+                android:textColor="#4B5563"
+                android:layout_marginStart="6dp"/>
+        </LinearLayout>
+
+        <!-- NOTE (AUTO HIDE JIKA KOSONG) -->
         <TextView
             android:id="@+id/tvNote"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Morning photoshoot"
-            android:textSize="12sp"/>
+            android:textSize="12sp"
+            android:textColor="#6B7280"
+            android:paddingTop="4dp"
+            android:visibility="visible"/>
     </LinearLayout>
 
-    <!-- MENU -->
+    <!-- MENU (EDIT / DELETE) -->
     <ImageView
         android:id="@+id/btnMore"
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:src="@drawable/ic_more"/>
+        android:src="@drawable/ic_more"
+        android:contentDescription="More options"
+        android:padding="4dp"/>
 </LinearLayout>

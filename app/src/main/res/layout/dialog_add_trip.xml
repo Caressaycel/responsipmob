@@ -3,41 +3,111 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="20dp"
+    android:background="@drawable/bg_card">
 
+    <!-- TITLE -->
     <TextView
+        android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Add Plan"
-        android:textSize="18sp"
+        android:textSize="20sp"
         android:textStyle="bold"
-        android:layout_marginBottom="12dp"/>
+        android:textColor="#1C2A4A"
+        android:layout_marginBottom="16dp" />
+
+    <!-- TITLE INPUT -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Title"
+        android:textStyle="bold"
+        android:textColor="#1C2A4A" />
 
     <EditText
         android:id="@+id/etTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Title (ex: Eiffel Tower)"/>
+        android:hint="ex: Eiffel Tower"
+        android:background="@drawable/bg_search"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp" />
+
+    <!-- LOCATION INPUT -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Location"
+        android:textStyle="bold"
+        android:textColor="#1C2A4A" />
 
     <EditText
         android:id="@+id/etLocation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Location (ex: Paris, France)"
-        android:layout_marginTop="8dp"/>
+        android:hint="ex: Paris, France"
+        android:background="@drawable/bg_search"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp" />
+
+    <!-- TIME INPUT -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Time"
+        android:textStyle="bold"
+        android:textColor="#1C2A4A" />
 
     <EditText
         android:id="@+id/etTime"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Time (ex: 09:00 - 11:00)"
-        android:layout_marginTop="8dp"/>
+        android:hint="ex: 09:00 - 11:00"
+        android:background="@drawable/bg_search"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp" />
+
+    <!-- NOTE INPUT -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Note"
+        android:textStyle="bold"
+        android:textColor="#1C2A4A" />
 
     <EditText
         android:id="@+id/etNote"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Note (optional)"
-        android:layout_marginTop="8dp"/>
+        android:hint="Optional note"
+        android:background="@drawable/bg_search"
+        android:padding="12dp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- ACTION BUTTON -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <Button
+            android:id="@+id/btnCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="Cancel"
+            android:background="@drawable/bg_button_white"
+            android:textColor="#FFFFFF"
+            android:layout_marginEnd="12dp" />
+
+        <Button
+            android:id="@+id/btnAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="Add"
+            android:background="@drawable/bg_button_white"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
 
 </LinearLayout>

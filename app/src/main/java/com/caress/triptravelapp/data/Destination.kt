@@ -1,12 +1,12 @@
 package com.caress.triptravelapp.data
 
+import android.net.Uri
+
 data class Destination(
     val name: String,
     val description: String,
-    val imageRes: Int,
-    val lat: Double,
-    val lng: Double
+    val location: String,
+    val imageRes: Int? = null,
+    val imageUri: Uri? = null
 )
-//merepresentasikan destinasi
-
 

@@ -1,118 +1,202 @@
 package com.caress.triptravelapp.ui.destination
 
+import android.app.AlertDialog
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.FileProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import com.caress.triptravelapp.R
 import com.caress.triptravelapp.data.Destination
 import com.caress.triptravelapp.databinding.ActivityDestinationBinding
+import com.caress.triptravelapp.ui.home.HomeActivity
+import java.io.File
 
 class DestinationActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDestinationBinding
-    private lateinit var destinationAdapter: DestinationAdapter
+    private lateinit var adapter: DestinationAdapter
+
+    private val destinationList = mutableListOf<Destination>()
+
+    private var imageUri: Uri? = null
+    private var imgPreview: ImageView? = null
+
+    // ================= GALLERY =================
+    private val galleryLauncher =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            uri?.let {
+                imageUri = it
+                imgPreview?.setImageURI(it)
+                imgPreview?.visibility = View.VISIBLE
+            }
+        }
+
+    // ================= CAMERA =================
+    private val cameraLauncher =
+        registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+            if (success && imageUri != null) {
+                imgPreview?.setImageURI(imageUri)
+                imgPreview?.visibility = View.VISIBLE
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         binding = ActivityDestinationBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // ===============================
-        // DATA DESTINATION
-        // ===============================
-        val destinationList = listOf(
-            Destination(
-                name = "Bali",
-                description = "Bali adalah pulau wisata terkenal di Indonesia yang menawarkan keindahan pantai, budaya tradisional yang kuat, serta suasana tropis yang menenangkan.",
-                imageRes = R.drawable.bali,
-                lat = -8.409518,
-                lng = 115.188919
-            ),
-            Destination(
-                name = "Japan",
-                description = "Jepang memadukan tradisi dan teknologi modern dalam satu negara. Dikenal dengan bunga sakura, budaya disiplin, kuliner khas, serta kota-kota futuristik seperti Tokyo.",
-                imageRes = R.drawable.japan,
-                lat = 35.6762,
-                lng = 139.6503
-            ),
-            Destination(
-                name = "Korea",
-                description = "Korea Selatan terkenal dengan K-Pop, drama Korea, teknologi maju, dan kuliner khas seperti kimchi.",
-                imageRes = R.drawable.korea,
-                lat = 37.5665,
-                lng = 126.9780
-            ),
-            Destination(
-                name = "Bangkok",
-                description = "Bangkok adalah ibu kota Thailand yang ramai dan penuh warna. Dikenal dengan kuil megah, pasar malam, street food lezat, serta kehidupan kota yang dinamis.",
-                imageRes = R.drawable.bangkok,
-                lat = 13.7563,
-                lng = 100.5018
-            ),
-            Destination(
-                name = "China",
-                description = "China merupakan negara dengan sejarah panjang dan budaya yang kaya. Daya tariknya meliputi Tembok Besar, kota modern seperti Shanghai, serta warisan tradisional yang kuat.",
-                imageRes = R.drawable.china,
-                lat = 39.9042,
-                lng = 116.4074
+        // ================= TOOLBAR =================
+        setSupportActionBar(binding.toolbarDestination)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.title = "Destinations"
+
+        binding.toolbarDestination.setNavigationOnClickListener {
+            startActivity(Intent(this, HomeActivity::class.java))
+            finish()
+        }
+
+        // ================= DATA AWAL =================
+        destinationList.addAll(
+            listOf(
+                Destination("Bali", "Pulau wisata", "Bali, Indonesia", imageRes = R.drawable.bali),
+                Destination("Japan", "Negeri Sakura", "Tokyo, Japan", imageRes = R.drawable.japan),
+                Destination("Korea", "K-Pop & Drama", "Seoul, Korea", imageRes = R.drawable.korea),
+                Destination("Bangkok", "Wisata Thailand", "Bangkok", imageRes = R.drawable.bangkok),
+                Destination("China", "Negeri Tirai Bambu", "Beijing", imageRes = R.drawable.china)
             )
         )
 
-        // ===============================
-        // SETUP ADAPTER
-        // ===============================
-        destinationAdapter = DestinationAdapter(
-            originalList = destinationList
-        ) { selectedDestination ->
-
-            val intent = Intent(
-                this@DestinationActivity,
-                DetailDestinationActivity::class.java
-            )
-
-            intent.putExtra("name", selectedDestination.name)
-            intent.putExtra("desc", selectedDestination.description)
-            intent.putExtra("image", selectedDestination.imageRes)
-            intent.putExtra("lat", selectedDestination.lat)
-            intent.putExtra("lng", selectedDestination.lng)
-
-            startActivity(intent)
+        // ================= ADAPTER =================
+        adapter = DestinationAdapter(destinationList) { item, position ->
+            showEditDialog(item, position)
         }
 
-        // ===============================
-        // SETUP RECYCLER VIEW
-        // ===============================
-        binding.rvDestination.layoutManager =
-            GridLayoutManager(this, 2)
+        binding.rvDestination.apply {
+            layoutManager = GridLayoutManager(this@DestinationActivity, 2)
+            adapter = this@DestinationActivity.adapter
+        }
 
-        binding.rvDestination.adapter = destinationAdapter
-
-        // ===============================
-        // SEARCH REAL-TIME
-        // ===============================
+        // ================= SEARCH =================
         binding.etSearch.addTextChangedListener(object : TextWatcher {
-
-            override fun beforeTextChanged(
-                s: CharSequence?,
-                start: Int,
-                count: Int,
-                after: Int
-            ) {}
-
-            override fun onTextChanged(
-                s: CharSequence?,
-                start: Int,
-                before: Int,
-                count: Int
-            ) {
-                destinationAdapter.filter(s.toString())
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                adapter.filter(s.toString())
             }
-
             override fun afterTextChanged(s: Editable?) {}
         })
+
+        // ================= ADD =================
+        binding.fabAddDestination.setOnClickListener {
+            showAddDialog()
+        }
+    }
+
+    // ================= ADD DIALOG =================
+    private fun showAddDialog() {
+        val view = layoutInflater.inflate(R.layout.dialog_add_destination, null)
+
+        val etName = view.findViewById<EditText>(R.id.etName)
+        val etDesc = view.findViewById<EditText>(R.id.etDesc)
+        val etLocation = view.findViewById<EditText>(R.id.etLocation)
+        val btnGallery = view.findViewById<Button>(R.id.btnGallery)
+        val btnCamera = view.findViewById<Button>(R.id.btnCamera)
+
+        imgPreview = view.findViewById(R.id.imgPreview)
+        imageUri = null
+        imgPreview?.visibility = View.GONE
+
+        btnGallery.setOnClickListener {
+            galleryLauncher.launch("image/*")
+        }
+
+        btnCamera.setOnClickListener {
+            imageUri = createImageUri()
+            cameraLauncher.launch(imageUri)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Tambah Destinasi")
+            .setView(view)
+            .setPositiveButton("Simpan") { _, _ ->
+                if (imageUri == null) return@setPositiveButton
+
+                destinationList.add(
+                    Destination(
+                        name = etName.text.toString(),
+                        description = etDesc.text.toString(),
+                        location = etLocation.text.toString(),
+                        imageUri = imageUri
+                    )
+                )
+                adapter.notifyItemInserted(destinationList.size - 1)
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    // ================= EDIT DIALOG =================
+    private fun showEditDialog(item: Destination, position: Int) {
+        val view = layoutInflater.inflate(R.layout.dialog_add_destination, null)
+
+        val etName = view.findViewById<EditText>(R.id.etName)
+        val etDesc = view.findViewById<EditText>(R.id.etDesc)
+        val etLocation = view.findViewById<EditText>(R.id.etLocation)
+        val btnGallery = view.findViewById<Button>(R.id.btnGallery)
+        val btnCamera = view.findViewById<Button>(R.id.btnCamera)
+
+        imgPreview = view.findViewById(R.id.imgPreview)
+
+        etName.setText(item.name)
+        etDesc.setText(item.description)
+        etLocation.setText(item.location)
+
+        imageUri = item.imageUri
+        imageUri?.let {
+            imgPreview?.setImageURI(it)
+            imgPreview?.visibility = View.VISIBLE
+        }
+
+        btnGallery.setOnClickListener {
+            galleryLauncher.launch("image/*")
+        }
+
+        btnCamera.setOnClickListener {
+            imageUri = createImageUri()
+            cameraLauncher.launch(imageUri)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Edit Destinasi")
+            .setView(view)
+            .setPositiveButton("Update") { _, _ ->
+                destinationList[position] = item.copy(
+                    name = etName.text.toString(),
+                    description = etDesc.text.toString(),
+                    location = etLocation.text.toString(),
+                    imageUri = imageUri
+                )
+                adapter.notifyItemChanged(position)
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    // ================= HELPER =================
+    private fun createImageUri(): Uri {
+        val file = File.createTempFile("dest_", ".jpg", cacheDir)
+        return FileProvider.getUriForFile(
+            this,
+            "$packageName.provider",
+            file
+        )
     }
 }
